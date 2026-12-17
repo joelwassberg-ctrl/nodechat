@@ -1,0 +1,13 @@
+{
+  "name": "node-projekt",
+  "version": "1.0.0",
+  "description": "Express-app med MySQL-anslutning",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

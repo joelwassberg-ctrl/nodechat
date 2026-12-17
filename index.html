@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Miniräknare</h1>
+    <form action="/" method="POST">
+        <input type="text" name="num1" placeholder="Enter your first number">
+        <input type="text" name="num2" placeholder="Enter your second number">
+        <button type="submit">Submit</button>
+    </form>
+    <p>{{result}}</p>
+
+    <form action="/getusers" method="GET">
+        <button type="submit">Get Users</button>
+    </form>
+    <p>{{users}}</p>
+
+    <form action="/findsecondname" method="GET">
+        <input type="text" name="firstname" placeholder="Enter your first name">
+        <button type="submit">Submit</button>
+    </form>
+    <p>{{fullname}}</p>
+</body>
+</html>
