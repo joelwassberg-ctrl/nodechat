@@ -69,6 +69,43 @@ app.get('/findsecondname', (req, res) => {
     });
 });
 
+
+app.get('/talk', (req, res) => {
+    let talk = req.query.talkinput;
+    console.log(talk);
+    if (talk === undefined || talk.trim() === '') {
+        res.send(html.replace('{{response}}', 'Please provide a message.'));
+        return;
+    }
+    if (/hello|hi|hey|greetings|salutations|tjena|tja|hej/i.test(talk)) {
+        responseid = 1;
+    } else if (/how are you|how are you doing|how is it going|hur mår du|hur är läget/i.test(talk)) {
+        responseid = 2;
+    } else if (/vad gillar du att göra\?|what do you like to do\?|vad gillar du att göra|what do you like to do/i.test(talk)) {
+        responseid = 3;
+    } else if (/you are awesome|you are great|you are amazing|du är fantastisk|du är grym/i.test(talk)) {
+        responseid = 4;
+    } else {
+        responseid = 0;
+    }
+
+    /* Stavade response fel till respons i databasen lite men iggnorera det*/
+
+    db.query('SELECT * FROM responses WHERE responsid = ?', [responseid], (err, results) => {
+        if (err) {
+            console.error('Error fetching responses: ' + err.stack);
+            return;
+        }
+        if (results.length === 0) {
+            res.send(html.replace('{{response}}', 'No response found for the given input.'));
+            return;
+        }
+        console.log('Responses: ', results);
+        res.send(html.replace('{{response}}', results[0].respons));
+    });
+});
+
+
 app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
